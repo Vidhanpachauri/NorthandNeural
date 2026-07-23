@@ -11,6 +11,7 @@ export function useActiveProjects() {
     let cancelled = false;
 
     async function load() {
+      if (!supabase) return;
       const { data, error } = await supabase
         .from('site_stats')
         .select('active_projects, last_updated')
