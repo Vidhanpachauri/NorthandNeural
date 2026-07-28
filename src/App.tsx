@@ -14,9 +14,10 @@ import Footer from './components/Footer';
 import About from './components/About';
 import FAQ from './components/FAQ';
 import Legal from './components/Legal';
+import Terms from './components/Terms';
 import { useSEO } from './hooks/useSEO';
 
-type Page = 'home' | 'about' | 'faq' | 'legal';
+type Page = 'home' | 'about' | 'faq' | 'legal' | 'terms';
 
 const SEO_PER_PAGE: Record<Page, { title: string; description: string; path: string }> = {
   home: {
@@ -39,6 +40,11 @@ const SEO_PER_PAGE: Record<Page, { title: string; description: string; path: str
     description: 'Refund policy, terms of service, and privacy statement for North & Neural AI. Full refunds within 7 days if the deliverable has not been approved.',
     path: '/#legal',
   },
+  terms: {
+    title: 'Terms & Conditions',
+    description: 'The terms and conditions that govern your use of North & Neural AI and our done-for-you services.',
+    path: '/#terms',
+  },
 };
 
 function App() {
@@ -50,6 +56,7 @@ function App() {
       if (hash === 'about') setPage('about');
       else if (hash === 'faq') setPage('faq');
       else if (hash === 'legal') setPage('legal');
+      else if (hash === 'terms') setPage('terms');
       else setPage('home');
     };
     handleHash();
@@ -81,6 +88,8 @@ function App() {
             <FAQ />
           ) : page === 'legal' ? (
             <Legal />
+          ) : page === 'terms' ? (
+            <Terms />
           ) : (
             <>
               <Hero />

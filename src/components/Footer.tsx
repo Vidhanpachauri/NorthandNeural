@@ -1,7 +1,7 @@
 const MAILTO = `mailto:hello.northandneural@gmail.com`;
 
 interface FooterProps {
-  navigate: (page: 'home' | 'about' | 'faq' | 'legal') => void;
+  navigate: (page: 'home' | 'about' | 'faq' | 'legal' | 'terms') => void;
 }
 
 export default function Footer({ navigate }: FooterProps) {
@@ -79,6 +79,12 @@ export default function Footer({ navigate }: FooterProps) {
             Terms &amp; Refund Policy
           </button>
           <button
+            onClick={() => navigate('terms')}
+            className="text-muted hover:text-base text-sm transition-colors duration-200"
+          >
+            Terms &amp; Conditions
+          </button>
+          <button
             onClick={() => navigate('about')}
             className="text-muted hover:text-base text-sm transition-colors duration-200"
           >
@@ -91,11 +97,6 @@ export default function Footer({ navigate }: FooterProps) {
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
             <p className="text-muted text-xs">
               © {year} North & Neural AI. All rights reserved.
-            </p>
-            <span className="hidden sm:block text-subtle text-xs">·</span>
-            <p className="text-muted text-xs">
-              Founded by{' '}
-              <span className="text-base font-semibold">Vidhan Pachauri</span>
             </p>
           </div>
           <div className="flex items-center gap-5">

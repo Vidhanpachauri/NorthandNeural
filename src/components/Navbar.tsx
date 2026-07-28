@@ -16,7 +16,7 @@ const THEME_LABELS: Record<ThemeMode, string> = {
 };
 
 interface NavbarProps {
-  navigate: (page: 'home' | 'about' | 'faq' | 'legal') => void;
+  navigate: (page: 'home' | 'about' | 'faq' | 'legal' | 'terms') => void;
 }
 
 export default function Navbar({ navigate }: NavbarProps) {

@@ -56,10 +56,6 @@ export default function About() {
             We use AI-powered workflows to move fast without cutting corners, so you get
             professional output in days, not weeks.
           </p>
-          <div className="mt-8 pt-8 border-t border-base">
-            <p className="text-sm text-subtle uppercase tracking-wide mb-1">Founded by</p>
-            <p className="text-xl font-bold text-base">Vidhan Pachauri</p>
-          </div>
         </div>
 
         {/* Pillars */}
