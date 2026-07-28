@@ -108,12 +108,6 @@ export default function Footer({ navigate }: FooterProps) {
             <a href="https://x.com/northandneural" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-base transition-colors" aria-label="X">
               <i className="fa-brands fa-x-twitter text-sm"></i>
             </a>
-            <a href="https://www.instagram.com/northandneural" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-base transition-colors" aria-label="Instagram">
-              <i className="fa-brands fa-instagram text-sm"></i>
-            </a>
-            <a href="https://www.threads.com/@northandneural" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-base transition-colors" aria-label="Threads">
-              <i className="fa-brands fa-threads text-sm"></i>
-            </a>
           </div>
         </div>
       </div>

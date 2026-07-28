@@ -9,7 +9,6 @@ const PLANS = [
       'Order exactly what you need',
       'No subscription required',
       '24–72 hour delivery',
-      'Money-back guarantee',
     ],
     cta: 'Browse Services',
     ctaHref: '#services',
@@ -122,7 +121,7 @@ export default function Pricing() {
         </div>
 
         <p className="text-center text-muted text-xs mt-10">
-          All plans include our money-back guarantee. No long-term contracts.
+          No long-term contracts. Cancel anytime.
         </p>
       </div>
     </section>

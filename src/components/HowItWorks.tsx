@@ -30,6 +30,7 @@ const STEPS = [
 export default function HowItWorks() {
   const headerRef = useReveal<HTMLDivElement>();
   const gridRef = useReveal<HTMLDivElement>();
+  const beyondRef = useReveal<HTMLDivElement>();
 
   return (
     <section id="how-it-works" className="relative py-24 lg:py-32 border-t border-base">
@@ -66,6 +67,26 @@ export default function HowItWorks() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Beyond delivery */}
+        <div ref={beyondRef} className="reveal mt-14 max-w-4xl mx-auto">
+          <div className="glass-card p-8 lg:p-10 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-blue-600/10 blur-[100px] pointer-events-none" />
+            <div className="relative z-10 flex flex-col lg:flex-row items-start gap-6 lg:gap-8">
+              <div className="w-14 h-14 rounded-xl btn-gradient flex items-center justify-center shrink-0">
+                <i className="fa-solid fa-compass text-white text-lg"></i>
+              </div>
+              <div>
+                <h3 className="text-xl lg:text-2xl font-bold text-base mb-3">
+                  Beyond <span className="text-gradient">Delivery</span>
+                </h3>
+                <p className="text-muted text-sm lg:text-base leading-relaxed">
+                  Beyond delivery, we equip you with practical guidance to get the most from your service — and once complete, a tailored roadmap for what to do next. Whether it's scaling the work, integrating it into your workflow, or planning the next phase, you'll know exactly where to go from here.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

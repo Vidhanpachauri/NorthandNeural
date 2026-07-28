@@ -15,10 +15,6 @@ const FAQS = [
     a: "If we're unable to deliver what was promised, you're eligible for a full refund within 7 days of your order. Refunds are not available once a deliverable has been approved by you.",
   },
   {
-    q: 'What payment methods do you accept?',
-    a: '[PLACEHOLDER — insert actual payment methods once finalized]',
-  },
-  {
     q: 'Can I request a custom service?',
     a: 'Yes — use the "Request a Custom Service" button to describe what you need and we\'ll get back to you with a quote.',
   },

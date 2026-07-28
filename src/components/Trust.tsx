@@ -3,7 +3,7 @@ import { useReveal } from '../hooks/useReveal';
 const STATS = [
   { value: '20+', label: 'Done-For-You Services' },
   { value: '24-72hr', label: 'Average Delivery Time' },
-  { value: '100%', label: 'Money-Back Guarantee' },
+  { value: 'Guaranteed', label: 'Delivery — refunded if we don\'t deliver, or it doesn\'t meet the agreed brief', plain: true },
 ];
 
 const WHY_US = [
@@ -11,7 +11,7 @@ const WHY_US = [
   { icon: 'fa-solid fa-tag', text: 'Transparent, upfront pricing' },
   { icon: 'fa-solid fa-bolt', text: 'Fast turnaround, real deliverables' },
   { icon: 'fa-solid fa-comments', text: 'Direct communication, no middlemen' },
-  { icon: 'fa-solid fa-shield-halved', text: 'Money-back guarantee on every order' },
+  { icon: 'fa-solid fa-shield-halved', text: 'Guaranteed delivery on every order' },
   { icon: 'fa-solid fa-sliders', text: 'Custom solutions, not cookie-cutter output' },
 ];
 
@@ -29,7 +29,7 @@ export default function Trust() {
               <div className="text-3xl lg:text-4xl font-extrabold text-gradient stat-glow mb-2">
                 {stat.value}
               </div>
-              <div className="text-muted text-xs lg:text-sm uppercase tracking-wide">
+              <div className={`text-muted text-xs lg:text-sm ${stat.plain ? 'leading-relaxed' : 'uppercase tracking-wide'}`}>
                 {stat.label}
               </div>
             </div>

@@ -20,16 +20,18 @@ export default function PriceCalculator() {
 
   const { total, selectedItems } = useMemo(() => {
     let sum = 0;
-    const items: { name: string; priceNum: number; recurring: boolean; lineTotal: number }[] = [];
+    const items: { name: string; priceNum: number; recurring: boolean; lineTotal: number; months: number }[] = [];
     allServices.forEach(({ service }) => {
       if (selected.has(service.name)) {
-        const lineTotal = service.recurring ? service.priceNum * days : service.priceNum;
+        const months = service.recurring ? Math.ceil(days / 30) : 0;
+        const lineTotal = service.recurring ? service.priceNum * months : service.priceNum;
         sum += lineTotal;
         items.push({
           name: service.name,
           priceNum: service.priceNum,
           recurring: service.recurring,
           lineTotal,
+          months,
         });
       }
     });
@@ -38,7 +40,7 @@ export default function PriceCalculator() {
 
   const orderHref = `${MAILTO}${encodeURIComponent(
     selectedItems
-      .map((i) => `${i.name} ${i.recurring ? `(x${days} days)` : ''} — ${i.lineTotal}`)
+      .map((i) => `${i.name} ${i.recurring ? `(x${i.months} month${i.months === 1 ? '' : 's'})` : ''} — ${i.lineTotal}`)
       .join(', ') + ` Total: ${total}`
   )}`;
 
@@ -151,7 +153,7 @@ export default function PriceCalculator() {
 
               <div className="glass-card-bright p-5 flex-grow flex flex-col">
                 <p className="text-subtle text-xs mb-2 leading-relaxed">
-                  One-time services are priced once regardless of duration; recurring services scale with duration selected.
+                  One-time services are priced once regardless of duration; recurring services are billed monthly and scale with the duration selected.
                 </p>
 
                 {selectedItems.length > 0 ? (
@@ -162,7 +164,7 @@ export default function PriceCalculator() {
                         <span className="text-base font-medium flex-shrink-0">
                           ${item.lineTotal}
                           {item.recurring && (
-                            <span className="text-subtle ml-1">×{days}d</span>
+                            <span className="text-subtle ml-1">×{item.months}mo</span>
                           )}
                         </span>
                       </div>
