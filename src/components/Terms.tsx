@@ -1,91 +1,5 @@
 import { useReveal } from '../hooks/useReveal';
 
-interface Clause {
-  heading: string;
-  body: string[];
-}
-
-const CLAUSES: Clause[] = [
-  {
-    heading: '1. Acceptance of Terms',
-    body: [
-      'These Terms & Conditions ("Terms") govern your use of the North & Neural AI website and the services we provide. By placing an order, browsing the site, or engaging with us in any way, you agree to be bound by these Terms.',
-      'If you do not agree with any part of these Terms, you should not place an order or use our services.',
-    ],
-  },
-  {
-    heading: '2. Services',
-    body: [
-      'North & Neural AI provides a marketplace of done-for-you services across categories including social media, web development, design, research, automation, and video content. Each service listing describes the scope, deliverables, and estimated delivery time.',
-      'Service descriptions, pricing, and delivery times are estimates and may vary based on project complexity and client responsiveness. We aim to meet stated timeframes consistently.',
-      'Recurring services (such as social media management) are billed on a monthly basis. One-time services are charged once and delivered as specified.',
-    ],
-  },
-  {
-    heading: '3. Orders & Payment',
-    body: [
-      'By placing an order, you commit to the selected service and agree to pay the stated price. Payment is required before work begins unless otherwise agreed in writing.',
-      'You agree to provide accurate project details, references, and any access or assets required to complete the work. Delays caused by missing information may extend the delivery timeline.',
-    ],
-  },
-  {
-    heading: '4. Delivery & Revisions',
-    body: [
-      'Deliverables are typically completed within 24 to 72 hours for standard services, and up to 5 days for complex projects. Delivery times are estimates, not guarantees.',
-      'Each service includes a reasonable number of revisions as specified in the service description. Additional revisions beyond the included scope may incur extra charges.',
-    ],
-  },
-  {
-    heading: '5. Intellectual Property',
-    body: [
-      'Ownership of final deliverables transfers to the client upon full payment. Until payment is received, all work remains the property of North & Neural AI.',
-      'We retain the right to showcase completed work in our portfolio or marketing materials unless you request otherwise in writing.',
-    ],
-  },
-  {
-    heading: '6. Refunds',
-    body: [
-      'If we are unable to deliver what was promised, or the deliverable does not meet the agreed brief, you are eligible for a full refund within 7 days of your order.',
-      'Refunds are not available once a deliverable has been approved by you, or for services that have been substantially completed and delivered.',
-      'Recurring service plans can be cancelled at any time. Cancellation stops future billing but does not refund the current billing period.',
-    ],
-  },
-  {
-    heading: '7. Client Responsibilities',
-    body: [
-      'You agree to respond to requests for information, feedback, or approvals in a timely manner. Extended client delays may result in adjusted delivery timelines.',
-      'You are responsible for the accuracy of all content, branding, and information you provide to us. We are not liable for errors arising from incorrect or incomplete client input.',
-    ],
-  },
-  {
-    heading: '8. Limitation of Liability',
-    body: [
-      'North & Neural AI is not liable for indirect, incidental, or consequential damages arising from the use of our services.',
-      'Our total liability for any claim related to a service is limited to the amount you paid for that specific service.',
-      'We are not responsible for outcomes resulting from how you use or implement the delivered work.',
-    ],
-  },
-  {
-    heading: '9. Privacy',
-    body: [
-      'Customer information — including name, email, and project details — is used only to fulfill orders and is not sold to third parties.',
-      'A full privacy statement is available on our Terms & Refund Policy page.',
-    ],
-  },
-  {
-    heading: '10. Changes to These Terms',
-    body: [
-      'We may update these Terms from time to time. The most current version will always be posted on this page. Continued use of our services after changes constitutes acceptance of the updated Terms.',
-    ],
-  },
-  {
-    heading: '11. Contact',
-    body: [
-      'For any questions about these Terms & Conditions, contact us at hello.northandneural@gmail.com.',
-    ],
-  },
-];
-
 export default function Terms() {
   const ref = useReveal<HTMLDivElement>();
 
@@ -93,6 +7,8 @@ export default function Terms() {
     <div className="relative pt-28 pb-24 lg:pt-36 lg:pb-32">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-blue-600/10 blur-[120px] pointer-events-none" />
       <div ref={ref} className="reveal max-w-3xl mx-auto px-6 lg:px-8">
+
+        {/* Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 glass-card px-4 py-1.5 mb-5 text-xs font-medium text-muted uppercase tracking-wide">
             <i className="fa-solid fa-file-contract text-blue-400 text-[10px]"></i>
@@ -102,26 +18,162 @@ export default function Terms() {
             Terms &amp; <span className="text-gradient">Conditions</span>
           </h1>
           <p className="text-muted text-lg leading-relaxed">
-            The terms that govern your use of North &amp; Neural AI and our services.
+            Welcome to North &amp; Neural AI. By placing an order or using this website, you agree to the terms below. Please read them before ordering.
           </p>
         </div>
 
         <div className="space-y-5">
-          {CLAUSES.map((clause) => (
-            <div key={clause.heading} className="glass-card p-7">
-              <h2 className="text-base font-bold text-base mb-3">{clause.heading}</h2>
-              <div className="space-y-3">
-                {clause.body.map((p, i) => (
-                  <p key={i} className="text-muted text-sm leading-relaxed">{p}</p>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
 
-        <p className="text-subtle text-xs text-center mt-10">
-          Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-        </p>
+          <div className="glass-card p-7">
+            <h2 className="text-base font-bold mb-3">1. What We Offer</h2>
+            <p className="text-muted text-sm leading-relaxed">
+              We provide done-for-you digital services (such as websites, design, content, automation, and related work) delivered within the timeframes stated on our site (typically 24–72 hours per service, unless otherwise noted).
+            </p>
+          </div>
+
+          <div className="glass-card p-7">
+            <h2 className="text-base font-bold mb-4">2. Placing an Order</h2>
+            <ul className="space-y-2.5">
+              {[
+                'When you place an order, you agree to provide accurate details about what you need.',
+                'Delivery timelines begin once we have all the information required to start the work.',
+                "If you don't provide necessary information (content, access, feedback, etc.), delivery may be delayed, and this delay is not our responsibility.",
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-muted text-sm leading-relaxed">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="glass-card p-7">
+            <h2 className="text-base font-bold mb-4">3. Payment</h2>
+            <ul className="space-y-2.5">
+              <li className="flex items-start gap-3 text-muted text-sm leading-relaxed">
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                Payment is required before work begins, unless otherwise agreed in writing.
+              </li>
+              <li className="flex items-start gap-3 text-muted text-sm leading-relaxed">
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                All prices are listed individually under their respective service categories and are subject to change without notice for future orders.
+              </li>
+              <li className="flex items-start gap-3 text-muted text-sm leading-relaxed">
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                <span>
+                  <span className="text-base font-semibold">Introductory offer:</span> Services with a 24–48 hour delivery window may be offered free of charge for a limited introductory period. This offer may be changed, limited, or ended at any time without prior notice.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="glass-card p-7">
+            <h2 className="text-base font-bold mb-4">4. Revisions</h2>
+            <ul className="space-y-2.5">
+              {[
+                'We offer a reasonable number of revisions per service to make sure the final result matches what was agreed upon at the start.',
+                'Revisions must relate to the original request. New requests outside the original scope may be treated as a new order.',
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-muted text-sm leading-relaxed">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="glass-card p-7">
+            <h2 className="text-base font-bold mb-3">5. Refund Policy</h2>
+            <p className="text-muted text-sm leading-relaxed mb-4">
+              We stand by our work. If we fail to deliver your service, or the final result does not reasonably match what was agreed at the time of ordering, you may request a refund.
+            </p>
+            <p className="text-base text-sm font-semibold mb-2.5">Refunds do not apply if:</p>
+            <ul className="space-y-2.5 mb-4">
+              {[
+                'You simply change your mind after the work is delivered as agreed.',
+                'The request changes significantly after work has already started.',
+                'You do not respond to reasonable requests for information needed to complete the order.',
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-muted text-sm leading-relaxed">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="text-muted text-sm leading-relaxed">
+              Refund requests should be made within 6 days of delivery.
+            </p>
+          </div>
+
+          <div className="glass-card p-7">
+            <h2 className="text-base font-bold mb-3">6. Ownership of Final Work</h2>
+            <p className="text-muted text-sm leading-relaxed">
+              Once a service is fully paid for and delivered, ownership of the final deliverable (e.g., the website, design, or content produced) transfers to you. We retain no ongoing rights to the specific deliverable, though we may reference our general process or portfolio work unless you request otherwise.
+            </p>
+          </div>
+
+          <div className="glass-card p-7">
+            <h2 className="text-base font-bold mb-3">7. Our Responsibility (Liability)</h2>
+            <p className="text-muted text-sm leading-relaxed mb-4">
+              We do our best to deliver quality work, but we are not responsible for:
+            </p>
+            <ul className="space-y-2.5 mb-4">
+              {[
+                'Indirect losses (like lost profits or business opportunities) resulting from use of the delivered service.',
+                'Issues caused by third-party tools, platforms, or services outside our control.',
+                'Delays caused by incomplete information from you.',
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-muted text-sm leading-relaxed">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="text-muted text-sm leading-relaxed">
+              Our total liability for any order is limited to the amount you paid for that specific service.
+            </p>
+          </div>
+
+          <div className="glass-card p-7">
+            <h2 className="text-base font-bold mb-3">8. Guidance &amp; Roadmap</h2>
+            <p className="text-muted text-sm leading-relaxed">
+              For applicable services, we may provide basic guidance on managing what we've delivered, along with a short roadmap of suggested next steps after completion. This is offered as a helpful add-on and does not constitute ongoing support, maintenance, or consulting unless separately agreed.
+            </p>
+          </div>
+
+          <div className="glass-card p-7">
+            <h2 className="text-base font-bold mb-4">9. Cancellations</h2>
+            <ul className="space-y-2.5">
+              {[
+                'You may cancel an order before work has started for a full refund.',
+                'Once work has started, refunds are handled according to Section 5 above.',
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-muted text-sm leading-relaxed">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="glass-card p-7">
+            <h2 className="text-base font-bold mb-3">10. Changes to These Terms</h2>
+            <p className="text-muted text-sm leading-relaxed">
+              We may update these terms from time to time. Continued use of the site or ordering of services after changes means you accept the updated terms.
+            </p>
+          </div>
+
+          <div className="glass-card p-7">
+            <h2 className="text-base font-bold mb-3">11. Contact</h2>
+            <p className="text-muted text-sm leading-relaxed">
+              Questions about these terms? Reach out via{' '}
+              <a href="mailto:hello.northandneural@gmail.com" className="text-blue-400 hover:underline">
+                hello.northandneural@gmail.com
+              </a>.
+            </p>
+          </div>
+
+        </div>
       </div>
     </div>
   );
