@@ -69,13 +69,13 @@ export default function Navbar({ navigate }: NavbarProps) {
               </a>
             ))}
             <button
-              onClick={() => goPage('faq')}
+              onClick={() => { playClick(); goPage('faq'); }}
               className="text-muted hover:text-base text-sm font-medium transition-colors duration-200"
             >
               FAQ
             </button>
             <button
-              onClick={() => goPage('about')}
+              onClick={() => { playClick(); goPage('about'); }}
               className="text-muted hover:text-base text-sm font-medium transition-colors duration-200"
             >
               About
@@ -135,13 +135,13 @@ export default function Navbar({ navigate }: NavbarProps) {
               </a>
             ))}
             <button
-              onClick={() => goPage('faq')}
+              onClick={() => { playClick(); goPage('faq'); }}
               className="text-left text-muted hover:text-base text-sm font-medium transition-colors"
             >
               FAQ
             </button>
             <button
-              onClick={() => goPage('about')}
+              onClick={() => { playClick(); goPage('about'); }}
               className="text-left text-muted hover:text-base text-sm font-medium transition-colors"
             >
               About

@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { categories } from '../data/services';
 import { useReveal } from '../hooks/useReveal';
+import { useSound } from '../context/SoundContext';
 
 const MAILTO = `mailto:hello.northandneural@gmail.com?subject=Service%20Order&body=Hi%2C%20I%27d%20like%20to%20order%3A%20%5Bservice%20name%5D`;
 
 export default function Services() {
+  const { playClick } = useSound();
   const [activeCategory, setActiveCategory] = useState(categories[0].id);
   const active = categories.find((c) => c.id === activeCategory) ?? categories[0];
   const headerRef = useReveal<HTMLDivElement>();
@@ -79,6 +81,7 @@ export default function Services() {
                 </div>
                 <a
                   href={`${MAILTO}${encodeURIComponent(service.name)}`}
+                  onClick={playClick}
                   className="text-xs font-semibold text-white bg-white/10 hover:bg-blue-500/20 px-3 py-1.5 rounded-md transition-colors"
                 >
                   Order
@@ -93,6 +96,7 @@ export default function Services() {
           <p className="text-subtle text-sm mb-4">Don't see what you need?</p>
           <a
             href={MAILTO}
+            onClick={playClick}
             className="inline-flex items-center gap-2 glass-card border border-strong hover:border-blue-500/40 text-base font-semibold px-6 py-3 rounded-xl text-sm transition-all duration-200"
           >
             <i className="fa-solid fa-envelope text-blue-400 text-xs"></i>

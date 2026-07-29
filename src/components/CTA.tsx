@@ -1,6 +1,9 @@
+import { useSound } from '../context/SoundContext';
+
 const MAILTO = `mailto:hello.northandneural@gmail.com?subject=Service%20Order&body=Hi%2C%20I%27d%20like%20to%20order%3A%20%5Bservice%20name%5D`;
 
 export default function CTA() {
+  const { playClick } = useSound();
   return (
     <section className="relative py-24 lg:py-32 border-t border-base">
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
@@ -23,12 +26,14 @@ export default function CTA() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
                 href={MAILTO}
+                onClick={playClick}
                 className="btn-gradient text-white font-semibold px-8 py-3.5 rounded-xl text-base w-full sm:w-auto"
               >
                 Order Now
               </a>
               <a
                 href="#services"
+                onClick={playClick}
                 className="glass-card border border-strong text-base font-semibold px-8 py-3.5 rounded-xl text-base w-full sm:w-auto transition-all duration-200"
               >
                 Browse Services

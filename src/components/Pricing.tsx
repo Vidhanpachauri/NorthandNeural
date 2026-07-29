@@ -104,7 +104,7 @@ export default function Pricing() {
               <div className="space-y-2.5">
                 <a
                   href={plan.ctaHref}
-                  onClick={plan.cta === 'Start Growth Plan' ? playClick : undefined}
+                  onClick={playClick}
                   className={`block text-center font-semibold px-6 py-3 rounded-xl text-sm transition-all duration-200 ${
                     plan.highlight
                       ? 'btn-gradient text-white'
