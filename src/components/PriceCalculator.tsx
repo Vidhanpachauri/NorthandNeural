@@ -20,27 +20,26 @@ export default function PriceCalculator() {
 
   const { total, selectedItems } = useMemo(() => {
     let sum = 0;
-    const items: { name: string; priceNum: number; recurring: boolean; lineTotal: number; months: number }[] = [];
-    allServices.forEach(({ service }) => {
-      if (selected.has(service.name)) {
-        const months = service.recurring ? Math.ceil(days / 30) : 0;
-        const lineTotal = service.recurring ? service.priceNum * months : service.priceNum;
-        sum += lineTotal;
-        items.push({
-          name: service.name,
-          priceNum: service.priceNum,
-          recurring: service.recurring,
-          lineTotal,
-          months,
-        });
-      }
-    });
+    const items: { name: string; priceNum: number; recurring: boolean; lineTotal: number }[] = [];
+    for (const { service } of allServices) {
+      if (!selected.has(service.name)) continue;
+      const lineTotal = service.recurring
+        ? Math.round((service.priceNum * days) / 30)
+        : service.priceNum;
+      sum += lineTotal;
+      items.push({
+        name: service.name,
+        priceNum: service.priceNum,
+        recurring: service.recurring,
+        lineTotal,
+      });
+    }
     return { total: sum, selectedItems: items };
   }, [selected, days]);
 
   const orderHref = `${MAILTO}${encodeURIComponent(
     selectedItems
-      .map((i) => `${i.name} ${i.recurring ? `(x${i.months} month${i.months === 1 ? '' : 's'})` : ''} — ${i.lineTotal}`)
+      .map((i) => `${i.name} ${i.recurring ? `(${days} days)` : ''} — ${i.lineTotal}`)
       .join(', ') + ` Total: ${total}`
   )}`;
 
@@ -164,7 +163,7 @@ export default function PriceCalculator() {
                         <span className="text-base font-medium flex-shrink-0">
                           ${item.lineTotal}
                           {item.recurring && (
-                            <span className="text-subtle ml-1">×{item.months}mo</span>
+                            <span className="text-subtle ml-1">×{days}d</span>
                           )}
                         </span>
                       </div>
