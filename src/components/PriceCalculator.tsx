@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { allServices } from '../data/services';
 import type { PricingType } from '../data/services';
 import { useReveal } from '../hooks/useReveal';
+import { useSound } from '../context/SoundContext';
 
 const MAILTO = `mailto:hello.northandneural@gmail.com?subject=Service%20Order&body=Hi%2C%20I%27d%20like%20to%20order%3A%20`;
 
@@ -24,6 +25,7 @@ interface LineItem {
 
 export default function PriceCalculator() {
   const sectionRef = useReveal<HTMLDivElement>();
+  const { playClick } = useSound();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [days, setDays] = useState(30);
 
@@ -222,6 +224,7 @@ export default function PriceCalculator() {
                   </div>
                   <a
                     href={selectedItems.length > 0 ? orderHref : undefined}
+                    onClick={selectedItems.length > 0 ? playClick : undefined}
                     className={`block text-center font-semibold px-5 py-3 rounded-xl text-sm transition-all duration-200 ${
                       selectedItems.length > 0
                         ? 'btn-gradient text-white'

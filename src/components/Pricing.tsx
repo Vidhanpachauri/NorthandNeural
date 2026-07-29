@@ -50,9 +50,12 @@ const PLANS = [
   },
 ];
 
+import { useSound } from '../context/SoundContext';
+
 const TALK_TO_US_HREF = `mailto:hello.northandneural@gmail.com?subject=Talk%20to%20Us&body=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20pricing%20plan.`;
 
 export default function Pricing() {
+  const { playClick } = useSound();
   return (
     <section id="pricing" className="relative py-24 lg:py-32 border-t border-base">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -101,6 +104,7 @@ export default function Pricing() {
               <div className="space-y-2.5">
                 <a
                   href={plan.ctaHref}
+                  onClick={plan.cta === 'Start Growth Plan' ? playClick : undefined}
                   className={`block text-center font-semibold px-6 py-3 rounded-xl text-sm transition-all duration-200 ${
                     plan.highlight
                       ? 'btn-gradient text-white'

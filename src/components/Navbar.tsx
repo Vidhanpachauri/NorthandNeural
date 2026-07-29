@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTheme, type ThemeMode } from '../context/ThemeContext';
+import { useSound } from '../context/SoundContext';
 
 const MAILTO = `mailto:hello.northandneural@gmail.com?subject=Service%20Order&body=Hi%2C%20I%27d%20like%20to%20order%3A%20%5Bservice%20name%5D`;
 
@@ -21,6 +22,7 @@ interface NavbarProps {
 
 export default function Navbar({ navigate }: NavbarProps) {
   const { theme, cycleTheme } = useTheme();
+  const { muted, toggleMute, playClick } = useSound();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -80,8 +82,16 @@ export default function Navbar({ navigate }: NavbarProps) {
             </button>
           </div>
 
-          {/* CTA + Theme toggle */}
+          {/* CTA + Theme + Sound toggle */}
           <div className="hidden md:flex items-center gap-3">
+            <button
+              onClick={toggleMute}
+              className="glass-card w-9 h-9 flex items-center justify-center text-muted hover:text-base transition-colors duration-200"
+              aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
+              title={muted ? 'Sounds off' : 'Sounds on'}
+            >
+              <i className={`fa-solid ${muted ? 'fa-volume-xmark' : 'fa-volume-high'} text-sm`}></i>
+            </button>
             <button
               onClick={cycleTheme}
               className="glass-card w-9 h-9 flex items-center justify-center text-muted hover:text-base transition-colors duration-200"
@@ -92,6 +102,7 @@ export default function Navbar({ navigate }: NavbarProps) {
             </button>
             <a
               href={MAILTO}
+              onClick={playClick}
               className="btn-gradient text-white text-sm font-semibold px-5 py-2.5 rounded-lg"
             >
               Order Now
@@ -136,17 +147,28 @@ export default function Navbar({ navigate }: NavbarProps) {
               About
             </button>
             <div className="flex items-center justify-between pt-2 border-t border-base">
-              <span className="text-muted text-sm">Theme: {THEME_LABELS[theme]}</span>
-              <button
-                onClick={cycleTheme}
-                className="glass-card w-9 h-9 flex items-center justify-center text-muted hover:text-base transition-colors"
-                aria-label="Cycle theme"
-              >
-                <i className={`${THEME_ICONS[theme]} text-sm`}></i>
-              </button>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={toggleMute}
+                  className="glass-card w-9 h-9 flex items-center justify-center text-muted hover:text-base transition-colors"
+                  aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
+                  title={muted ? 'Sounds off' : 'Sounds on'}
+                >
+                  <i className={`fa-solid ${muted ? 'fa-volume-xmark' : 'fa-volume-high'} text-sm`}></i>
+                </button>
+                <span className="text-muted text-sm">Theme: {THEME_LABELS[theme]}</span>
+                <button
+                  onClick={cycleTheme}
+                  className="glass-card w-9 h-9 flex items-center justify-center text-muted hover:text-base transition-colors"
+                  aria-label="Cycle theme"
+                >
+                  <i className={`${THEME_ICONS[theme]} text-sm`}></i>
+                </button>
+              </div>
             </div>
             <a
               href={MAILTO}
+              onClick={playClick}
               className="btn-gradient text-white text-sm font-semibold px-5 py-2.5 rounded-lg text-center mt-2"
             >
               Order Now

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 const MAILTO = `mailto:hello.northandneural@gmail.com`;
 
 interface FooterProps {
@@ -6,6 +8,26 @@ interface FooterProps {
 
 export default function Footer({ navigate }: FooterProps) {
   const year = new Date().getFullYear();
+  const [copied, setCopied] = useState(false);
+
+  const handleShare = async () => {
+    const shareData = {
+      title: 'North & Neural AI',
+      text: 'A marketplace of 20+ done-for-you AI services — delivered by elite AI teams.',
+      url: window.location.href,
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(shareData.url);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }
+    } catch {
+      // user dismissed share sheet — no action needed
+    }
+  };
 
   const links = {
     Services: [
@@ -89,6 +111,14 @@ export default function Footer({ navigate }: FooterProps) {
             className="text-muted hover:text-base text-sm transition-colors duration-200"
           >
             About
+          </button>
+          <button
+            onClick={handleShare}
+            className="text-muted hover:text-base text-sm transition-colors duration-200 flex items-center gap-1.5"
+            aria-label="Share this site"
+          >
+            <i className="fa-solid fa-share-nodes text-xs"></i>
+            {copied ? 'Copied!' : 'Share'}
           </button>
         </div>
 

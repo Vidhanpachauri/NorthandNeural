@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
+import { SoundProvider } from './context/SoundContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -79,6 +80,7 @@ function App() {
 
   return (
     <ThemeProvider>
+      <SoundProvider>
       <div className="min-h-screen bg-base text-base overflow-x-hidden">
         <Navbar navigate={navigate} />
         <main>
@@ -106,6 +108,7 @@ function App() {
         </main>
         <Footer navigate={navigate} />
       </div>
+      </SoundProvider>
     </ThemeProvider>
   );
 }
