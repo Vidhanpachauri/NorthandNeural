@@ -66,7 +66,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.exponentialRampToValueAtTime(0.15, now + 0.006);
-      gain.gain.exationalRampToValueAtTime(0.0001, now + 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
 
       osc.connect(gain);
       gain.connect(ctx.destination);
