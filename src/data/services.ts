@@ -1,10 +1,12 @@
+export type PricingType = 'one-time' | 'recurring';
+
 export interface Service {
   name: string;
   description: string;
   delivery: string;
   price: string;
   priceNum: number;
-  recurring: boolean;
+  pricingType: PricingType;
 }
 
 export interface Category {
@@ -28,7 +30,7 @@ export const categories: Category[] = [
         delivery: '48 hours',
         price: 'From $49',
         priceNum: 49,
-        recurring: true,
+        pricingType: 'recurring',
       },
       {
         name: 'Instagram Reels Pack',
@@ -36,7 +38,7 @@ export const categories: Category[] = [
         delivery: '72 hours',
         price: 'From $99',
         priceNum: 99,
-        recurring: true,
+        pricingType: 'recurring',
       },
       {
         name: 'Social Media Management',
@@ -44,7 +46,7 @@ export const categories: Category[] = [
         delivery: 'Ongoing',
         price: 'From $199',
         priceNum: 199,
-        recurring: true,
+        pricingType: 'recurring',
       },
       {
         name: 'Content Calendar Strategy',
@@ -52,7 +54,7 @@ export const categories: Category[] = [
         delivery: '48 hours',
         price: 'From $79',
         priceNum: 79,
-        recurring: false,
+        pricingType: 'one-time',
       },
     ],
   },
@@ -68,7 +70,7 @@ export const categories: Category[] = [
         delivery: '48 hours',
         price: 'From $49',
         priceNum: 49,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'Full Business Website',
@@ -76,7 +78,7 @@ export const categories: Category[] = [
         delivery: '72 hours',
         price: 'From $199',
         priceNum: 199,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'E-commerce Store Setup',
@@ -84,7 +86,7 @@ export const categories: Category[] = [
         delivery: '5 days',
         price: 'From $299',
         priceNum: 299,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'Website Redesign',
@@ -92,7 +94,7 @@ export const categories: Category[] = [
         delivery: '72 hours',
         price: 'From $149',
         priceNum: 149,
-        recurring: false,
+        pricingType: 'one-time',
       },
     ],
   },
@@ -108,7 +110,7 @@ export const categories: Category[] = [
         delivery: '48 hours',
         price: 'From $49',
         priceNum: 49,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'Brand Identity Kit',
@@ -116,7 +118,7 @@ export const categories: Category[] = [
         delivery: '72 hours',
         price: 'From $149',
         priceNum: 149,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'Social Media Template Set',
@@ -124,7 +126,7 @@ export const categories: Category[] = [
         delivery: '48 hours',
         price: 'From $79',
         priceNum: 79,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'Business Card & Stationery Design',
@@ -132,7 +134,7 @@ export const categories: Category[] = [
         delivery: '48 hours',
         price: 'From $49',
         priceNum: 49,
-        recurring: false,
+        pricingType: 'one-time',
       },
     ],
   },
@@ -148,7 +150,7 @@ export const categories: Category[] = [
         delivery: '72 hours',
         price: 'From $99',
         priceNum: 99,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'Competitor Analysis',
@@ -156,7 +158,7 @@ export const categories: Category[] = [
         delivery: '48 hours',
         price: 'From $79',
         priceNum: 79,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'Business Plan Draft',
@@ -164,7 +166,7 @@ export const categories: Category[] = [
         delivery: '5 days',
         price: 'From $149',
         priceNum: 149,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'Content Strategy Audit',
@@ -172,7 +174,7 @@ export const categories: Category[] = [
         delivery: '72 hours',
         price: 'From $99',
         priceNum: 99,
-        recurring: false,
+        pricingType: 'one-time',
       },
     ],
   },
@@ -188,7 +190,7 @@ export const categories: Category[] = [
         delivery: '72 hours',
         price: 'From $149',
         priceNum: 149,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'Custom AI Assistant',
@@ -196,7 +198,7 @@ export const categories: Category[] = [
         delivery: '5 days',
         price: 'From $199',
         priceNum: 199,
-        recurring: true,
+        pricingType: 'recurring',
       },
       {
         name: 'Email Automation Sequence',
@@ -204,7 +206,7 @@ export const categories: Category[] = [
         delivery: '72 hours',
         price: 'From $99',
         priceNum: 99,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'CRM Setup & Integration',
@@ -212,7 +214,7 @@ export const categories: Category[] = [
         delivery: '5 days',
         price: 'From $129',
         priceNum: 129,
-        recurring: false,
+        pricingType: 'one-time',
       },
     ],
   },
@@ -228,7 +230,7 @@ export const categories: Category[] = [
         delivery: '48 hours',
         price: 'From $49',
         priceNum: 49,
-        recurring: true,
+        pricingType: 'recurring',
       },
       {
         name: 'Explainer Video',
@@ -236,7 +238,7 @@ export const categories: Category[] = [
         delivery: '5 days',
         price: 'From $199',
         priceNum: 199,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'YouTube Thumbnail Pack',
@@ -244,7 +246,7 @@ export const categories: Category[] = [
         delivery: '48 hours',
         price: 'From $49',
         priceNum: 49,
-        recurring: false,
+        pricingType: 'one-time',
       },
       {
         name: 'Video Ad Creative',
@@ -252,7 +254,7 @@ export const categories: Category[] = [
         delivery: '72 hours',
         price: 'From $149',
         priceNum: 149,
-        recurring: false,
+        pricingType: 'recurring',
       },
     ],
   },
