@@ -24,6 +24,13 @@ function getAudioContext(): AudioContext | null {
   }
 }
 
+function prewarm() {
+  const ctx = getAudioContext();
+  if (ctx && ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
+}
+
 export function SoundProvider({ children }: { children: ReactNode }) {
   const [muted, setMuted] = useState(false);
   const mutedRef = useRef(false);
@@ -37,6 +44,16 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     if (stored === 'true') setMuted(true);
   }, []);
 
+  useEffect(() => {
+    const warm = () => prewarm();
+    window.addEventListener('pointerdown', warm, { once: true });
+    window.addEventListener('keydown', warm, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', warm);
+      window.removeEventListener('keydown', warm);
+    };
+  }, []);
+
   const toggleMute = useCallback(() => {
     setMuted((prev) => {
       const next = !prev;
@@ -47,33 +64,38 @@ export function SoundProvider({ children }: { children: ReactNode }) {
 
   const playClick = useCallback(() => {
     if (mutedRef.current) return;
-    try {
-      const ctx = getAudioContext();
-      if (!ctx) return;
 
-      if (ctx.state === 'suspended') {
-        ctx.resume();
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const play = () => {
+      try {
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(440, now + 0.08);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      } catch {
+        // AudioContext not available — silently skip
       }
+    };
 
-      const now = ctx.currentTime;
-
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(800, now);
-      osc.frequency.exponentialRampToValueAtTime(420, now + 0.08);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.15, now + 0.006);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.15);
-    } catch {
-      // AudioContext not available — silently skip
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(play).catch(() => {});
+    } else {
+      play();
     }
   }, []);
 
